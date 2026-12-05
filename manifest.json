@@ -1,19 +1,36 @@
 {
   "manifest_version": 3,
   "name": "Gemini Side Bar Chat AI",
-  "version": "2.0.0",
-  "description": "Host Gemini in the side bar, crop the left form view, and copy fields or screenshots cleanly.",
+  "version": "2.1.0",
+  "description": "Test build: Open Google Gemini in a browser side panel with zoom controls, quick prompt templates, form cropping, and structured field extraction.",
   "icons": {
-    "16": "icons/icon-16.png",
-    "48": "icons/icon-48.png",
-    "128": "icons/icon-128.png"
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "action": {
+    "default_title": "Open Gemini Side Bar Chat AI (Dev)",
+    "default_icon": {
+      "16": "icon.svg",
+      "32": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
   },
   "permissions": [
     "sidePanel",
     "declarativeNetRequest",
     "activeTab",
+    "tabs",
     "scripting",
-    "tabs"
+    "storage"
   ],
   "host_permissions": [
     "https://gemini.google.com/*",
@@ -28,14 +45,5 @@
         "path": "rules.json"
       }
     ]
-  },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "side_panel": {
-    "default_path": "sidepanel.html"
-  },
-  "action": {
-    "default_title": "Gemini Side Bar Chat AI"
   }
 }
