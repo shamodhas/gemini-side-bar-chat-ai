@@ -27,9 +27,9 @@
         .bar {
             display: flex;
             align-items: center;
-            gap: 5px;
-            padding: 5px 8px;
-            min-height: 36px;
+            gap: 4px;
+            padding: 4px 6px;
+            min-height: 32px;
             background: #161926;
             border-bottom: 1px solid #282d42;
             flex-shrink: 0;
@@ -38,24 +38,24 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 5px;
-            font-size: 11px;
+            gap: 4px;
+            font-size: 10.5px;
             font-weight: 700;
             color: #eef2ff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 135px;
+            max-width: 118px;
         }
 
         button {
-            padding: 4px 8px;
+            padding: 3px 7px;
             border: none;
-            border-radius: 6px;
+            border-radius: 5px;
             background: #a8c7fa;
             color: #062e6f;
             font-weight: 600;
-            font-size: 11px;
+            font-size: 10.5px;
             line-height: 1.2;
             cursor: pointer;
             white-space: nowrap;
@@ -76,10 +76,25 @@
             color: #e3e3e3;
         }
 
+        button.zoom-btn {
+            padding: 3px 5px;
+            background: #1e2334;
+            color: #c4c7c5;
+            font-size: 10px;
+        }
+
+        #zoomLabel {
+            font-size: 9.5px;
+            color: #9aa3bd;
+            min-width: 26px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
         #status {
             flex: 1;
             min-width: 0;
-            font-size: 10.5px;
+            font-size: 10px;
             color: #b8c0d8;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -100,12 +115,42 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 113.64%;
-            height: 113.64%;
+            width: 133.33%;
+            height: 133.33%;
             border: none;
             display: block;
-            transform: scale(0.88);
+            transform: scale(0.75);
             transform-origin: top left;
+        }
+
+        #toast {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 20;
+            padding: 6px 10px;
+            border-radius: 7px;
+            background: rgba(22, 101, 52, 0.95);
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            color: #f0fdf4;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(-6px);
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #toast.warn {
+            background: rgba(146, 64, 14, 0.95);
+            border-color: rgba(251, 191, 36, 0.5);
+            color: #fffbeb;
         }
     </style>
 </head>
@@ -113,18 +158,22 @@
 <body>
     <div class="bar">
         <div class="brand" title="Gemini Side Bar Chat AI">
-            <svg width="15" height="15" viewBox="0 0 64 64" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 64 64" aria-hidden="true">
                 <rect width="64" height="64" rx="14" fill="#0b0d17" />
                 <rect x="8" y="10" width="30" height="44" rx="6" fill="#161926" stroke="#4c8df6" stroke-width="3" />
                 <rect x="42" y="10" width="14" height="44" rx="5" fill="#a8c7fa" />
             </svg>
-            <span>Gemini Side Bar AI</span>
+            <span>Gemini Side Bar</span>
         </div>
         <button id="captureImgBtn" title="Capture left form area & copy image">Capture</button>
         <button id="captureTextBtn" class="secondary" title="Copy form fields JSON & prompt">Fields</button>
+        <button id="zoomOutBtn" class="zoom-btn" title="Zoom out">-</button>
+        <span id="zoomLabel">75%</span>
+        <button id="zoomInBtn" class="zoom-btn" title="Zoom in">+</button>
         <span id="status">Ready</span>
     </div>
     <div class="frame-wrap">
+        <div id="toast" role="status" aria-live="polite"></div>
         <iframe id="geminiFrame" src="https://gemini.google.com"
             allow="clipboard-read; clipboard-write; microphone; camera">
         </iframe>
