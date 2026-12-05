@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Side Bar Chat AI",
+  "version": "2.0.0",
+  "description": "Host Gemini in the side bar, crop the left form view, and copy fields or screenshots cleanly.",
+  "permissions": [
+    "sidePanel",
+    "declarativeNetRequest",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://*.google.com/*",
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Gemini Side Bar Chat AI"
+  }
+}
